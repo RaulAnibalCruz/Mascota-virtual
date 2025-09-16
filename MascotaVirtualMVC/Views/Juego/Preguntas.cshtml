@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Preguntas sobre Gatos";
+}
+
+<h2>Minijuego: Preguntas sobre gatos 🐱</h2>
+
+<p>Pregunta @ViewBag.PreguntaNum de 6:</p>
+<p><strong>@ViewBag.Pregunta</strong></p>
+
+<form method="post" asp-action="Respuesta">
+    @foreach (var opcion in (string[])ViewBag.Opciones)
+    {
+        <button type="submit" name="seleccion" value="@opcion" class="btn btn-success">@opcion</button><br />
+    }
+</form>
+
+<p>Puntos acumulados en este juego: @ViewBag.PuntosJuego</p>

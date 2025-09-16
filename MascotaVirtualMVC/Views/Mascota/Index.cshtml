@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Mascota Virtual";
+}
+
+<h2>Mascota Virtual 🐶</h2>
+
+<p>Estado actual: <b>@ViewBag.Estado</b></p>
+
+<progress id="felicidad-bar" value="@ViewBag.Felicidad" max="100"></progress>
+<p>Felicidad: @ViewBag.Felicidad</p>
+
+<!-- Botón Alimentar apunta al minijuego Preguntas en JuegoController -->
+<a asp-controller="Juego" asp-action="Preguntas" class="btn btn-success">Alimentar</a>
+<a asp-action="Ignorar" class="btn btn-danger">Ignorar</a>
+<a asp-controller="Juego" asp-action="Index" class="btn btn-primary">Jugar</a>

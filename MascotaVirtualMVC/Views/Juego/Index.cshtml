@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Piedra, Papel o Tijera";
+}
+
+<h2>Piedra, Papel o Tijera (3 de 3)</h2>
+
+<p>Rondas ganadas: @ViewBag.RondasGanadas</p>
+<p>Rondas perdidas: @ViewBag.RondasPerdidas</p>
+<p>Vidas restantes:</p>
+<progress value="@ViewBag.Vidas" max="3"></progress>
+
+@if (ViewBag.Resultado != null)
+{
+    <p>@ViewBag.Resultado</p>
+}
+
+@if (ViewBag.Fin == null)
+{
+    <form method="post" asp-action="Jugar">
+        <button type="submit" name="eleccion" value="piedra">Piedra</button>
+        <button type="submit" name="eleccion" value="papel">Papel</button>
+        <button type="submit" name="eleccion" value="tijera">Tijera</button>
+    </form>
+}
+else
+{
+    <h3>@ViewBag.Fin</h3>
+    <a asp-controller="Mascota" asp-action="Index" class="btn btn-primary">Volver</a>
+    <form asp-action="Reiniciar">
+        <button type="submit">Reiniciar Juego</button>
+    </form>
+}
